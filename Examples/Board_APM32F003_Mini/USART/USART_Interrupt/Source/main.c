@@ -75,7 +75,7 @@ BOOL BufferCompare(uint8_t *buf1, uint8_t *buf2, uint8_t size);
 int main(void)
 {
     BOOL state = TRUE;
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_MINI_LEDOff(LED2);

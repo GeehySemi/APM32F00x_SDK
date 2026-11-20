@@ -130,9 +130,9 @@ typedef enum
  */
 typedef enum
 {
-    /* Buffer Interruption */
-    I2C_INT_FLAG_TXBE           = 0x40180,
-    I2C_INT_FLAG_RXBNE          = 0x40140,
+    /* Buffer Interruption. TXBEF/RXBNEF require both EVTIE and BUFIE */
+    I2C_INT_FLAG_TXBE           = 0x60180,
+    I2C_INT_FLAG_RXBNE          = 0x60140,
 
     /* Event Interruption */
     I2C_INT_FLAG_STOP           = 0x20110,
@@ -199,11 +199,11 @@ typedef enum
 typedef struct
 {
     I2C_ACK_T ack;                      /*!< Specifies the acknowledge mode to apply */
-    uint16_t addr;                      /*!< Specifies the slave address */
+    uint16_t addr;                      /*!< 7-bit address in bits [7:1], pass (addr7 << 1). 10-bit address uses bits [9:0] */
     uint8_t interrupt;                  /*!< Interrupt source.Can be combination of the values @ref I2C_INT_T */
     I2C_ADDR_T addrMode;                /*!< Specifies the Addressing mode */
-    uint8_t inputClkFreqMhz;            /*!< Specifies the output clock frequency in MHz */
-    uint32_t outputClkFreqHz;           /*!< Specifies the input clock frequency in Hz */
+    uint8_t inputClkFreqMhz;            /*!< APB input clock in MHz. Legal values are 1-24 or 48 */
+    uint32_t outputClkFreqHz;           /*!< SCL frequency in Hz */
     I2C_DUTY_CYCLE_T dutyCycle;         /*!< Specifies the duty cycle to apply in fast mode */
 } I2C_Config_T;
 

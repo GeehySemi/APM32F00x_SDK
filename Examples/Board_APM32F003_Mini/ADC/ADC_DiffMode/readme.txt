@@ -9,7 +9,7 @@
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2025 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -36,7 +36,7 @@ and output the value to upper computer by Uart1.
 J2 and J3 Should be shorted.
 using ADC_CH1(PC5), ADC_CH2(PC6).
 using LED2(PB5).
-USART1 TX(PD6)
+USART1 TX(PD5)
 
 
 &par Directory contents

@@ -9,7 +9,7 @@
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2026 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -81,17 +81,17 @@
 
 
 #ifdef MASTER_CLOCK_HXT
-    static void SystemClockHXT(void);
+    static void MasterClockHXT(void);
 #elif defined MASTER_CLOCK_6MHz
-    static void SystemClock6M(void);
+    static void MasterClock6M(void);
 #elif defined MASTER_CLOCK_12MHz
-    static void SystemClock12M(void);
+    static void MasterClock12M(void);
 #elif defined MASTER_CLOCK_24MHz
-    static void SystemClock24M(void);
+    static void MasterClock24M(void);
 #elif defined MASTER_CLOCK_48MHz
-    static void SystemClock48M(void);
+    static void MasterClock48M(void);
 #elif defined MASTER_CLOCK_LIRC
-    static void SystemClockLIRC(void);
+    static void MasterClockLIRC(void);
 #endif
 
 /*!
@@ -154,6 +154,8 @@ void SystemInit (void)
 
     /* Enable global interrupt */
     __enable_irq();
+
+    ConfigMasterClock();
 }
 
 
@@ -206,34 +208,34 @@ void SystemCoreClockUpdate(void)
  *
  * @retval      None
  */
-void SystemClockConfig(void)
+void ConfigMasterClock(void)
 {
 #ifdef MASTER_CLOCK_HXT
-    SystemClockHXT();
+    MasterClockHXT();
 #elif defined MASTER_CLOCK_6MHz
-    SystemClock6M();
+    MasterClock6M();
 #elif defined MASTER_CLOCK_12MHz
-    SystemClock12M();
+    MasterClock12M();
 #elif defined MASTER_CLOCK_24MHz
-    SystemClock24M();
+    MasterClock24M();
 #elif defined MASTER_CLOCK_48MHz
-    SystemClock48M();
+    MasterClock48M();
 #elif defined MASTER_CLOCK_LIRC
-    SystemClockLIRC();
+    MasterClockLIRC();
 #endif
-    SystemCoreClockUpdate();
+ 	SystemCoreClockUpdate();
 }
 
 #ifdef MASTER_CLOCK_HXT
 
 /*!
- * @brief       Selects HXT as system clock source and configure CPU clock frequency
+ * @brief       Selects HXT as Master clock source and configure CPU clock frequency
  *
  * @param       None
  *
  * @retval      None
  */
-static void SystemClockHXT(void)
+static void MasterClockHXT(void)
 {
     uint16_t counter = 0xFFFF;
 
@@ -267,13 +269,13 @@ static void SystemClockHXT(void)
 #elif defined MASTER_CLOCK_6MHz
 
 /*!
- * @brief       Selects HIRC/8 as system clock source and configure CPU clock
+ * @brief       Selects HIRC/8 as Master clock source and configure CPU clock
  *
  * @param       None
  *
  * @retval      None
  */
-static void SystemClock6M(void)
+static void MasterClock6M(void)
 {
     /* Enable Prefetch Buffer */
     FMC->CTRL1_B.PBEN = BIT_SET;
@@ -288,13 +290,13 @@ static void SystemClock6M(void)
 #elif defined MASTER_CLOCK_12MHz
 
 /*!
- * @brief       Selects HIRC/4 as system clock source and configure CPU clock
+ * @brief       Selects HIRC/4 as Master clock source and configure CPU clock
  *
  * @param       None
  *
  * @retval      None
  */
-static void SystemClock12M(void)
+static void MasterClock12M(void)
 {
     /* Enable Prefetch Buffer */
     FMC->CTRL1_B.PBEN = BIT_SET;
@@ -309,13 +311,13 @@ static void SystemClock12M(void)
 #elif defined MASTER_CLOCK_24MHz
 
 /*!
- * @brief       Selects HIRC/2 as system clock source and configure CPU clock
+ * @brief       Selects HIRC/2 as Master clock source and configure CPU clock
  *
  * @param       None
  *
  * @retval      None
  */
-static void SystemClock24M(void)
+static void MasterClock24M(void)
 {
     /* Enable Prefetch Buffer */
     FMC->CTRL1_B.PBEN = BIT_SET;
@@ -329,13 +331,13 @@ static void SystemClock24M(void)
 #elif defined MASTER_CLOCK_48MHz
 
 /*!
- * @brief       Selects HIRC as system clock source and configure CPU clock
+ * @brief       Selects HIRC as Master clock source and configure CPU clock
  *
  * @param       None
  *
  * @retval      None
  */
-static void SystemClock48M(void)
+static void MasterClock48M(void)
 {
     /* Enable Prefetch Buffer */
     FMC->CTRL1_B.PBEN = BIT_SET;
@@ -350,13 +352,13 @@ static void SystemClock48M(void)
 #elif defined MASTER_CLOCK_LIRC
 
 /*!
- * @brief       Selects LIRC as system clock source and configure CPU clock
+ * @brief       Selects LIRC as Master clock source and configure CPU clock
  *
  * @param       None
  *
  * @retval      None
  */
-static void SystemClockLIRC(void)
+static void MasterClockLIRC(void)
 {
     uint16_t counter = 0xFFFF;
 

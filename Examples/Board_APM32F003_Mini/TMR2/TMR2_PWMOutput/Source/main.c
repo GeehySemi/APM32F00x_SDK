@@ -9,7 +9,7 @@
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2025 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -52,7 +52,7 @@ void AFR_Init(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_MINI_LEDOff(LED2);
@@ -97,15 +97,21 @@ void AFR_Init(void)
 void TMR2_Init(void)
 {
     GPIO_Config_T gpio;
-    GPIO_ConfigStructInit(&gpio);
-
-
     TMR2_OCConfig_T ocConfigStruct;
-    TMR2_ConfigTimerBase(47, 0);
 
-    /* Select channel 3 */
+    gpio.pin = GPIO_PIN_5;
+    gpio.mode = GPIO_MODE_OUT_PP;
+    gpio.speed = GPIO_SPEED_10MHz;
+    gpio.intEn = GPIO_EINT_DISABLE;
+    GPIO_Config(GPIOC, &gpio);
+
+    /* fMASTER = 24 MHz, PSC = 2^4, CK_CNT = 1.5 MHz
+     * AUTORLD = 499, period = 500 / 1.5 MHz = 333 us (3 kHz)
+     * CCR = 250, PWM1: duty = 250 / 500 = 50%
+     */
+    TMR2_ConfigTimerBase(4, 499);
+
     ocConfigStruct.channel = TMR2_CHANNEL_1;
-    /* Set compare value = 250 */
     ocConfigStruct.count = 250;
     /* PWM1 mode */
     ocConfigStruct.mode = TMR2_OC_MODE_PWM1;

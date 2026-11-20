@@ -3,9 +3,9 @@
  *
  * @brief       CMSIS Cortex-M0+ Device Peripheral Access Layer System Header File
  *
- * @version     V1.0.2
+ * @version     V1.0.3
  *
- * @date        2023-03-31
+ * @date        2026-10-28
  *
  * @attention
  *
@@ -46,7 +46,8 @@
 
 extern void SystemInit(void);
 extern uint32_t SystemCoreClock;
-extern void SystemClockConfig (void);
+extern void SystemCoreClockUpdate(void);
+extern void ConfigMasterClock (void);
 /**@} end of group System_Functions */
 /**@} end of group APM32F00x_System */
 /**@} end of group CMSIS */

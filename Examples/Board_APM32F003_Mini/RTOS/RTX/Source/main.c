@@ -123,7 +123,7 @@ void vTaskUsartTest(void* pvParameters);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     /* Initialize the RTOS Kernel */
     osKernelInitialize();
 

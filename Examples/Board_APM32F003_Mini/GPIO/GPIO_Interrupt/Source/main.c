@@ -49,9 +49,9 @@ volatile uint8_t i = 0, j = 0;
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     GPIO_Config_T gpioConfig;
-
+	
     /* PB4 PB5 configuration */
     gpioConfig.mode = GPIO_MODE_IN_FLOATING;
     gpioConfig.pin = GPIO_PIN_4 | GPIO_PIN_5;

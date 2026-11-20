@@ -3,13 +3,13 @@
  *
  * @brief       CMSIS Cortex-M0+ Device Peripheral Access Layer Header File
  *
- * @version     V1.0.3
+ * @version     V1.0.4
  *
- * @date        2025-05-31
+ * @date        2026-10-28
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2025 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -1613,8 +1613,8 @@ typedef struct
 
         struct
         {
-            __IOM uint32_t PSC              : 8;
-            __IM  uint32_t RESERVED         : 24;
+            __IOM uint32_t PSC              : 4;
+            __IM  uint32_t RESERVED         : 28;
         }DIV_B;
     };
 

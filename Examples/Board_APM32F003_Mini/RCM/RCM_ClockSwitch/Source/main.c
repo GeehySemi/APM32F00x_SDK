@@ -53,7 +53,7 @@ void ClockOutputInit(void);
 int main(void)
 {
     uint8_t count = 0;
-    SystemClockConfig();
+    ConfigMasterClock();	
     RCM_SwitchClockStruct_T switchClockStruct;
 
     APM_MINI_LEDInit(LED2);

@@ -6,11 +6,11 @@ This SDK targets the APM32F003 family. It is distinct from the APM32F0xx SDK use
 
 ## Current version
 
-- SDK version: V1.5.1
-- Official package date: July 13, 2026
-- Release notes date: May 22, 2026
-- Package SHA-256: `1aca8d1cd24c717663827195a92323014263422263f3037e249853b337d3e150`
-- Official download: [APM32F00x_SDK_V1.5.1.zip](https://global.geehy.com/uploads/tool/APM32F00x_SDK_V1.5.1.zip)
+- SDK version: V1.5.2
+- Official package date: October 29th, 2026
+- Release notes date: October 29th, 2026
+- Package SHA-256: `07995abc350d09fd7c5bc62747ccd67f302bdda62e084d0a204f0e443720a21e`
+- Official download: [APM32F00x_SDK_V1.5.2.zip](https://www.geehy.com/uploads/tool/APM32F00x_SDK_V1.5.2.zip)
 
 ## Repository contents
 
@@ -25,7 +25,7 @@ This SDK targets the APM32F003 family. It is distinct from the APM32F0xx SDK use
 
 ## License
 
-The SDK is distributed under the Geehy Semiconductor Software License Agreement included in [LICENSE](LICENSE) and [GEEHY COPYRIGHT NOTICE.txt](GEEHY%20COPYRIGHT%20NOTICE.txt).
+The SDK is distributed under the Geehy Semiconductor Software License Agreement included in [GEEHY COPYRIGHT NOTICE.txt](GEEHY%20COPYRIGHT%20NOTICE.txt).
 
 Under Section 3(2) of that agreement, the Geehy-covered portions of this SDK must be used with the corresponding series of chips manufactured by or for Geehy.
 

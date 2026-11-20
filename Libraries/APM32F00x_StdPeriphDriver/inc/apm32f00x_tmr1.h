@@ -487,6 +487,8 @@ void TMR1_EnableOutputCompareBuffer(TMR1_T *tmr, uint8_t channel);
 void TMR1_DisableOutputCompareBuffer(TMR1_T *tmr, uint8_t channel);
 void TMR1_EnableOutputCompareFastMode(TMR1_T *tmr, uint8_t channel);
 void TMR1_DisableOutputCompareFastMode(TMR1_T *tmr, uint8_t channel);
+void TMR1_EnableOutputCompareClear(TMR1_T *tmr, uint8_t channel);
+void TMR1_DisableOutputCompareClear(TMR1_T *tmr, uint8_t channel);
 void TMR1_ConfigOutputComparePolarity(TMR1_T *tmr, uint8_t channel, TMR1_OC_POLARITY_T polarity);
 void TMR1_ConfigOutputCompareComplementPolarity(TMR1_T *tmr, uint8_t channel, TMR1_OC_POLARITY_T polarity);
 

@@ -51,7 +51,7 @@ void FMC_OPT(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     FMC_OPT();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);

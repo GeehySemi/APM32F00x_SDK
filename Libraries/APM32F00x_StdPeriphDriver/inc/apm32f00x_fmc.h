@@ -3,9 +3,9 @@
  *
  * @brief       This file contains all the functions prototypes,enumeration and macro for the FMC firmware library
  *
- * @version     V1.0.2
+ * @version     V1.0.3
  *
- * @date        2023-03-31
+ * @date        2026-10-29
  *
  * @attention
  *
@@ -117,7 +117,6 @@ typedef enum
 {
     FMC_LATENCY_0         = ((uint8_t)0),
     FMC_LATENCY_1         = ((uint8_t)1),
-    FMC_LATENCY_2         = ((uint8_t)2),
 } FMC_LATENCY_T;
 
 /**
@@ -231,7 +230,7 @@ typedef enum
     FMC_FLAG_PE               = ((uint32_t)0x04),     /*!< Program error flag */
     FMC_FLAG_WPE              = ((uint32_t)0x10),     /*!< Write protection flag */
     FMC_FLAG_OC               = ((uint32_t)0x20),     /*!< Operation complete flag */
-    FMC_FLAG_OBERR            = ((uint32_t)0x0100),   /*!< Option byte error flag */
+    FMC_FLAG_OBERR            = ((uint32_t)0x0100),   /*!< OBCS.OBE is bit0; value stays 0x100 so it does not alias FMC_FLAG_BUSY */
 } FMC_FLAG_T;
 
 /**

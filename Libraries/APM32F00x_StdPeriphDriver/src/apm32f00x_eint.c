@@ -50,7 +50,7 @@
 void EINT_Reset(void)
 {
     EINT->CTRL1 = EINT_CTRL1_RESET_VALUE;
-    EINT->CTRL2 = EINT_CTRL1_RESET_VALUE;
+    EINT->CTRL2 = EINT_CTRL2_RESET_VALUE;
     EINT->CLR = EINT_CLR_RESET_VALUE;
 }
 
@@ -63,8 +63,11 @@ void EINT_Reset(void)
  *
  * @retval      None
  *
- * @note        When 'port' = EINT_PORT_TLI,
- *              'trigger' can't be EINT_TRIGGER_FALLING_LOW or EINT_TRIGGER_FALLING_RISING
+ * @note        When 'port' = EINT_PORT_TLI, NMIT is 1 bit:
+ *              EINT_TRIGGER_RISING sets rising edge,
+ *              EINT_TRIGGER_FALLING and EINT_TRIGGER_FALLING_LOW set falling edge.
+ *              EINT_TRIGGER_FALLING_RISING is ignored. PC3 external interrupt
+ *              is disabled before the write, as required by the reference manual.
  */
 void EINT_Config(EINT_PORT_T port, EINT_TRIGGER_T trigger)
 {
@@ -86,7 +89,16 @@ void EINT_Config(EINT_PORT_T port, EINT_TRIGGER_T trigger)
     }
     else if(port == EINT_PORT_TLI)
     {
-        EINT->CTRL2_B.NMIT = trigger & 0X01;
+        GPIOC->CTRL2_B.CR3 = BIT_RESET;
+
+        if(trigger == EINT_TRIGGER_RISING)
+        {
+            EINT->CTRL2_B.NMIT = BIT_SET;
+        }
+        else if((trigger == EINT_TRIGGER_FALLING) || (trigger == EINT_TRIGGER_FALLING_LOW))
+        {
+            EINT->CTRL2_B.NMIT = BIT_RESET;
+        }
     }
 }
 

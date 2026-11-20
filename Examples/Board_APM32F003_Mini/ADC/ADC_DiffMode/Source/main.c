@@ -9,7 +9,7 @@
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2025 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -65,7 +65,7 @@ int main(void)
 {
     uint16_t diff = 0;
     int32_t ndiff = 0;
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDOff(LED2);
 
@@ -131,6 +131,9 @@ void ADC_Init(void)
     ADC_SetDiffInputChannel(ADC_DIFF_CHANNEL_VAIN0);
 
     ADC_Enable();
+    APM_DelayInit(APM_DELAY_10US);
+    APM_Delay(1);               /* 10 us */
+    APM_DelayInit(APM_DELAY_MS);
     ADC_StartConversion();
 }
 

@@ -9,7 +9,7 @@
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2025 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -55,7 +55,7 @@ uint32_t LIRC_Measurment(void);
 int main(void)
 {
     uint32_t freqLIRC;
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_MINI_PBInit(BUTTON_KEY1, BUTTON_MODE_EINT);
@@ -96,11 +96,16 @@ void IWDT_Init(uint32_t freqLIRC)
 
     IWDT_EnableWriteAccess();
     /*
-     * IWDT timeout = 0.5S = (Counter Reload Value * DIV) / freqLIRC;
-     * Counter Reload Value = (freqLIRC * 0.5) / DIV = freqLIRC / (2 * DIV)
+     *  T = 2*TLIRC*P*R
+     *  P = 2^(PSC[2:0]+2)  R=CNTRLD[7:0]+1
+     *  T = 2 * (1 / freqLIRC) * P * (CNTRLD + 1)
+     *  T = 0.5s  P = 256   CNTRLD = freqLIRC / 1024 - 1
      */
-    iwdtReloadValue = freqLIRC / 512;
-    /* limit iwdt reload value between 0 to 255 */
+    iwdtReloadValue = freqLIRC / 1024;
+    if (iwdtReloadValue > 0)
+    {
+        iwdtReloadValue--;
+    }
     if (iwdtReloadValue > 255)
     {
         iwdtReloadValue = 255;

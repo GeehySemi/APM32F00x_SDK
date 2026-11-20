@@ -3,9 +3,9 @@
  *
  * @brief       This file contains all the functions for the ADC peripheral
  *
- * @version     V1.0.2
+ * @version     V1.0.3
  *
- * @date        2023-03-31
+ * @date        2026-10-28
  *
  * @attention
  *
@@ -96,6 +96,9 @@ void ADC_Config(ADC_Config_T *adcConfig)
 
     ADC->CSTS &= (uint32_t)~(ADC_INT_AWD | ADC_INT_CC);
     ADC->CSTS |= (uint32_t)adcConfig->interrupt;
+
+    /* Legal fADC is 0.6 MHz to 14 MHz. GCMP = 1 when fADC <= 14 MHz. */
+    ADC->CTRL4_B.GCMP = BIT_SET;
 }
 
 /*!
@@ -125,7 +128,7 @@ void ADC_ConfigStructInit(ADC_Config_T *adcConfig)
  *
  * @retval      None
  *
- * @note        if ADC clock frequency less than 14MHZ.ADC shoud be delayed
+ * @note        Set GCMP when fADC is less than or equal to 14 MHz
  */
 void ADC_EnableDelay(void)
 {
@@ -139,7 +142,7 @@ void ADC_EnableDelay(void)
  *
  * @retval      None
  *
- * @note        if ADC clock frequency less than 14MHZ.ADC shoud be delayed
+ * @note        Clear GCMP when fADC is greater than or equal to 14 MHz
  */
 void ADC_DisableDelay(void)
 {
@@ -373,14 +376,10 @@ void ADC_SetChannel(ADC_CHANNEL_T channel)
     {
         if(channel & (1 << i))
         {
+            ADC->CSTS_B.CHSEL = i & 0x0F;
             break;
         }
     }
-    ADC->CTRL2_B.SMEN = ENABLE;
-
-    ADC->CSTS_B.CHSEL = i & 0x0F;
-
-    ADC->CTRL2_B.SMEN = DISABLE;
 }
 
 /*!
@@ -442,8 +441,8 @@ uint16_t ADC_ReadData(void)
     uint16_t dataH = 0;
     uint16_t value = 0;
 
-    /* Right alignment */
-    if(ADC->CTRL2_B.DAM == BIT_SET)
+    /* Right alignment: DAM = 0. Read DATA0 before DATA1. */
+    if(ADC->CTRL2_B.DAM == BIT_RESET)
     {
         dataL = (uint16_t)(ADC->DATA0 & 0xff);
         dataH = (uint16_t)(ADC->DATA1 & 0x0f);
@@ -451,7 +450,7 @@ uint16_t ADC_ReadData(void)
         value = (dataH << 8) | dataL;
     }
 
-    /* Left alignment */
+    /* Left alignment: DAM = 1. Read DATA1 before DATA0. */
     else
     {
         dataH = (uint16_t)(ADC->DATA1 & 0xff);
@@ -560,8 +559,8 @@ uint16_t ADC_ReadBufferData(ADC_BUFFER_IDX_T index)
 
     buffIndex = index << 1;
 
-    /* Right alignment */
-    if(ADC->CTRL2_B.DAM == BIT_SET)
+    /* Right alignment: DAM = 0. Read the low buffer before the high buffer. */
+    if(ADC->CTRL2_B.DAM == BIT_RESET)
     {
         dataL = (uint16_t)(ADC->DATABUF[buffIndex + 1] & 0xff);
         dataH = (uint16_t)(ADC->DATABUF[buffIndex] & 0x0f);
@@ -569,7 +568,7 @@ uint16_t ADC_ReadBufferData(ADC_BUFFER_IDX_T index)
         value = dataL | (dataH << 8);
     }
 
-    /* Left alignment */
+    /* Left alignment: DAM = 1. Read the high buffer before the low buffer. */
     else
     {
         dataH = (uint16_t)(ADC->DATABUF[buffIndex] & 0xff);
@@ -619,6 +618,30 @@ uint8_t ADC_ReadAnalogWatchdogStatus(ADC_CHANNEL_T channel)
     }
 
     return RESET;
+}
+
+/*!
+ * @brief       Clear analog watchdog channel status
+ *
+ * @param       channel:    Specifies the channel
+ *                          The parameter can be any combination of ADC_CHANNEL_x
+ *
+ * @retval      None
+ *
+ * @note        AWDS is cleared by writing 0. Also clear AWDF with
+ *              ADC_ClearStatusFlag(ADC_FLAG_AWD) in the interrupt handler.
+ */
+void ADC_ClearAnalogWatchdogStatus(uint16_t channel)
+{
+    if(channel & 0xff)
+    {
+        ADC->AWDS0 &= (uint32_t)~(channel & 0xff);
+    }
+
+    if((channel >> 8) & 0xff)
+    {
+        ADC->AWDS1 &= (uint32_t)~((channel >> 8) & 0xff);
+    }
 }
 
 /*!
@@ -719,13 +742,14 @@ void ADC_ClearIntFlag(ADC_INT_FLAG_T flag)
 }
 
 /*!
- * @brief       Enable compensation
+ * @brief       Enable differential input calibration
  *
  * @param       None
  *
  * @retval      None
  *
- * @note
+ * @note        DISH = 1 internally shorts VIP and VIN. Use only while
+ *              calibrating differential mode, then call ADC_DisableCompensation().
  */
 void ADC_EnableCompensation(void)
 {

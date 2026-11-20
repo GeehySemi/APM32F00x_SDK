@@ -179,6 +179,7 @@ void TMR4_ConfigSlaveMode(TMR4_SLAVE_MODE_T mode);
 void TMR4_ConfigMasterMode(TMR4_MASTER_MODE_T mode);
 void TMR4_EnableMasterMode(void);
 void TMR4_DisableMasterMode(void);
+void TMR4_ConfigInputTrigger(TMR4_ITC_T trigger);
 
 /**@} end of group TMR4_Functions */
 /**@} end of group TMR4_Driver */

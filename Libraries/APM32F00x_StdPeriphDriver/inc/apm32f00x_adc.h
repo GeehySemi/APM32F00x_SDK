@@ -3,9 +3,9 @@
  *
  * @brief       This file contains all the prototypes,enumeration and macros for the ADC1 peripheral
  *
- * @version     V1.0.2
+ * @version     V1.0.3
  *
- * @date        2023-03-31
+ * @date        2026-10-28
  *
  * @attention
  *
@@ -98,8 +98,8 @@ typedef enum
  */
 typedef enum
 {
-    ADC_DATA_ALIGN_LEFT     = ((uint8_t)0), /*!< Data alignment left */
-    ADC_DATA_ALIGN_RIGHT    = ((uint8_t)1), /*!< Data alignment right */
+    ADC_DATA_ALIGN_LEFT     = ((uint8_t)1), /*!< DAM = 1, data alignment left */
+    ADC_DATA_ALIGN_RIGHT    = ((uint8_t)0), /*!< DAM = 0, data alignment right */
 } ADC_DATA_ALIGN_T;
 
 /**
@@ -272,6 +272,7 @@ void ADC_DisableAnalogWatchdog(uint16_t channel);
 void ADC_SetAWDThresholdHigh(uint16_t threshold);
 void ADC_SetAWDThresholdLow(uint16_t threshold);
 uint8_t ADC_ReadAnalogWatchdogStatus(ADC_CHANNEL_T channel);
+void ADC_ClearAnalogWatchdogStatus(uint16_t channel);
 
 /* Compensation */
 void ADC_EnableCompensation(void);

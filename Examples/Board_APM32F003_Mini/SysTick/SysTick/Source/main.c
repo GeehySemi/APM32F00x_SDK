@@ -56,7 +56,7 @@ uint32_t sysTick = 0;
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     /* Setup SysTick Timer for 1 msec interrupts */
     SysTick_Config(RCM_GetMasterClockFreq() / 1000);
 

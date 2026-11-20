@@ -54,7 +54,7 @@ void GPIO_Init(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     FMC_OPT();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
@@ -102,7 +102,7 @@ void TMR2_Init(void)
     TMR2_DisableAutoReloadBuffer();
 
     TMR2_EnableInterrupt(TMR2_INT_CH1CC | TMR2_INT_CH2CC | TMR2_INT_CH3CC);
-    NVIC_EnableIRQ(TMR2_CC_IRQn);
+    NVIC_EnableIRQRequest(TMR2_CC_IRQn, 0x01);
 
     /* Enable TMR2  */
     TMR2_Enable();

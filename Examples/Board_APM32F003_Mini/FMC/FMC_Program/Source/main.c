@@ -62,8 +62,8 @@ int main(void)
     uint32_t addr = 0;
     uint32_t *p = NULL;
     BOOL state = TRUE;
-
-    SystemClockConfig();
+	
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_DelayInit(APM_DELAY_MS);

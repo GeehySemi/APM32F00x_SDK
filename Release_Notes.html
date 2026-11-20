@@ -73,6 +73,10 @@
         }
         ul {
             padding-left: 20px;
+            list-style-type: disc;
+        }
+        ul ul {
+            list-style-type: circle;
         }
         li {
             margin-bottom: 5px;
@@ -93,10 +97,93 @@
 
 <h1 id="update-history">Update History</h1>
 
+<!-- V1.5.2 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v152">
+    <label for="collapse-v152">V1.5.2 / 29-October-2026</label>
+    <div class="content">
+        <h2 id="main-changes-v152">Main Changes</h2>
+        <ul>
+            <li><strong>StdPeriph Driver</strong>
+                <ul>
+                    <li>Updated to <strong>V1.0.4</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>ADC</strong>
+                <ul>
+                    <li>Fixed <strong>ADC_DATA_ALIGN_LEFT</strong> / <strong>ADC_DATA_ALIGN_RIGHT</strong> values to match <strong>CTRL2.DAM</strong> (0 = right, 1 = left).</li>
+                    <li>Fixed <strong>ADC_ReadData</strong> / <strong>ADC_ReadBufferData</strong> high/low byte assemble order for left and right alignment.</li>
+                    <li>Fixed <strong>ADC_SetChannel</strong>: write <strong>CSTS.CHSEL</strong> only; no longer toggles <strong>CTRL2.SMEN</strong>.</li>
+                    <li>Fixed <strong>ADC_Config</strong>: set <strong>CTRL4.GCMP</strong> when <strong>fADC</strong> ≤ 14&nbsp;MHz.</li>
+                    <li>Added <strong>ADC_ClearAnalogWatchdogStatus</strong> to clear <strong>AWDS0</strong> / <strong>AWDS1</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>EINT</strong>
+                <ul>
+                    <li>Fixed <strong>EINT_Reset</strong>: <strong>CTRL2</strong> now uses <strong>EINT_CTRL2_RESET_VALUE</strong>.</li>
+                    <li>Fixed <strong>EINT_Config</strong> (<strong>EINT_PORT_TLI</strong>): configure 1-bit <strong>NMIT</strong> for rising/falling; clear <strong>GPIOC.CTRL2.CR3</strong>; ignore <strong>EINT_TRIGGER_FALLING_RISING</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>FMC</strong>
+                <ul>
+                    <li>Fixed option-byte APIs (<strong>FMC_EraseOptionByte</strong>, <strong>FMC_ProgramOptionByte</strong>, <strong>FMC_EnableWriteProtection</strong>, <strong>FMC_ConfigReadOutProtection</strong>, <strong>FMC_ConfigOptionByteUser</strong>, <strong>FMC_ConfigOptionByteAFR</strong>, <strong>FMC_ConfigOptionByteClk</strong>, <strong>FMC_ConfigOptionByteHXTCNT</strong>): set <strong>CTRL2.OBWEN</strong> around the access.</li>
+                    <li>Fixed erase/program APIs (<strong>FMC_ErasePage</strong>, <strong>FMC_EraseAllPages</strong>, <strong>FMC_ProgramWord</strong>, <strong>FMC_ProgramHalfWord</strong> and the option-byte APIs above): clear <strong>STS</strong> <strong>PE</strong> / <strong>WPE</strong> / <strong>OC</strong> before the operation.</li>
+                    <li>Fixed <strong>FMC_ReadState</strong>: busy check uses <strong>status &amp; FMC_FLAG_BUSY</strong>.</li>
+                    <li>Fixed <strong>FMC_ClearStatusFlag</strong>: only write clearable bits <strong>FMC_FLAG_PE</strong> / <strong>FMC_FLAG_WPE</strong> / <strong>FMC_FLAG_OC</strong>.</li>
+                    <li>Fixed <strong>FMC_EnablePowerDownHaltMode</strong> / <strong>FMC_DisablePowerDownHaltMode</strong>: correct <strong>LPM.HALT</strong> polarity (0 = power-down, 1 = keep active).</li>
+                    <li>Updated <strong>FMC_LATENCY_T</strong>: removed unsupported <strong>FMC_LATENCY_2</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>I2C</strong>
+                <ul>
+                    <li>Fixed <strong>I2C_Config</strong>: clear <strong>CLKCTRL2.FASTMODE</strong> in Standard mode.</li>
+                    <li>Fixed <strong>I2C_INT_FLAG_TXBE</strong> / <strong>I2C_INT_FLAG_RXBNE</strong> masks to require both <strong>EVTIE</strong> and <strong>BUFIE</strong>.</li>
+                    <li>Fixed <strong>I2C_ReadIntFlag</strong>: buffer flags require the full enable mask to match.</li>
+                </ul>
+            </li>
+            <li><strong>SPI</strong>
+                <ul>
+                    <li>Fixed <strong>SPI_Config</strong>: clear <strong>CTRL1.SPIEN</strong> before writing <strong>CLKPHA</strong> / <strong>CLKPOL</strong> / <strong>BRC</strong> / <strong>LSBF</strong> / <strong>MSTMODE</strong>.</li>
+                    <li>Fixed <strong>SPI_ConfigStructInit</strong>: default <strong>polarity</strong> is <strong>SPI_CLKPOL_LOW</strong>.</li>
+                </ul>
+            </li>
+            <li><strong>USART</strong>
+                <ul>
+                    <li>Fixed <strong>USART_ClearStatusFlag</strong>: write 0 for <strong>RXBNE</strong> / <strong>TXC</strong>; read <strong>STS</strong> then <strong>DATA</strong> for <strong>PE</strong> / <strong>FE</strong> / <strong>NE</strong> / <strong>OVREE</strong> / <strong>IDLEE</strong>; write 0 to <strong>CTRL4.LMBDF</strong> for <strong>USART_FLAG_LBD</strong>.</li>
+                    <li>Fixed <strong>USART_ClearIntFlag</strong>: clear <strong>STS</strong> by write-0 instead of read-modify-write.</li>
+                </ul>
+            </li>
+            <li><strong>TMR2</strong>
+                <ul>
+                    <li>Fixed <strong>TMR2_ConfigTimerBase</strong>: write only <strong>PSC[3:0]</strong> (<strong>divider &amp; 0x0F</strong>).</li>
+                    <li>Fixed <strong>TMR2_DIV_B.PSC</strong> bit-field width in <strong>apm32f00x.h</strong> (4 bits).</li>
+                </ul>
+            </li>
+            <li><strong>System</strong>
+                <ul>
+                    <li>Added <strong>SystemCoreClockUpdate</strong> declaration in <strong>system_apm32f00x.h</strong>.</li>
+                    <li>Updated <strong>ConfigMasterClock</strong>: made non-static and calls <strong>SystemCoreClockUpdate</strong> after clock setup.</li>
+                </ul>
+            </li>
+            <li><strong>Examples</strong>
+                <ul>
+                    <li>Fixed <strong>IWDT</strong>: 0.5&nbsp;s reload uses <strong>CNTRLD = freqLIRC / 1024 - 1</strong> (<strong>P = 256</strong>).</li>
+                    <li>Fixed <strong>TMR2_PWMOutput</strong>: <strong>PC5</strong> 3&nbsp;kHz / 50% PWM via <strong>TMR2_ConfigTimerBase(4, 499)</strong>, CCR = 250.</li>
+                    <li>Fixed <strong>TMR2_PWMOutput</strong> / <strong>TMR2_SinglePulse</strong>: correct PSC argument for <strong>TMR2_ConfigTimerBase</strong>.</li>
+                    <li>Fixed <strong>WUPT</strong>: enable <strong>LIRC</strong> and wait <strong>LIRCRDY</strong> before WUPT init under HIRC.</li>
+                    <li>Fixed <strong>ADC_ContinuousConversion</strong> / <strong>ADC_DiffMode</strong> / <strong>TMR1_ADC_Trigger_Sampling</strong>: delay after <strong>ADC_Enable</strong> before <strong>ADC_StartConversion</strong>.</li>
+                    <li>Fixed <strong>NVIC_EnableIRQRequest</strong> priorities (valid 0–3) in board key, <strong>TMR1_InputCapture</strong>, <strong>TMR2_OCInactive</strong>, <strong>USART_LIN</strong> and FreeRTOS examples.</li>
+                    <li>Fixed <strong>I2C</strong> examples: <strong>inputClkFreqMhz = 24</strong>, configure <strong>GPIOB</strong> open-drain pins, and correct Eclipse library link paths.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
 <!-- V1.5.1 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v151">
-    <label for="collapse-v151">V1.5.1 / 22-05-2026</label>
+    <label for="collapse-v151">V1.5.1 / 22-May-2026</label>
     <div class="content">
         <h2 id="main-changes-v151">Main Changes</h2>
         <ul>
@@ -109,7 +196,7 @@
 <!-- V1.5.0 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v150">
-    <label for="collapse-v150">V1.5.0 / 31-05-2025</label>
+    <label for="collapse-v150">V1.5.0 / 31-May-2025</label>
     <div class="content">
         <h2 id="main-changes-v150">Main Changes</h2>
         <ul>
@@ -127,7 +214,7 @@
 <!-- V1.4.0 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v140">
-    <label for="collapse-v140">V1.4.0 / 31-03-2023</label>
+    <label for="collapse-v140">V1.4.0 / 31-March-2023</label>
     <div class="content">
         <h2 id="main-changes-v140">Main Changes</h2>
         <ul>
@@ -145,7 +232,7 @@
 <!-- V1.3.0 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v130">
-    <label for="collapse-v130">V1.3.0 / 11-04-2022</label>
+    <label for="collapse-v130">V1.3.0 / 11-April-2022</label>
     <div class="content">
         <h2 id="main-changes-v130">Main Changes</h2>
         <ul>
@@ -163,7 +250,7 @@
 <!-- V1.0.2 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v102">
-    <label for="collapse-v102">V1.0.2 / 25-03-2025</label>
+    <label for="collapse-v102">V1.0.2 / 25-March-2025</label>
     <div class="content">
         <h2 id="main-changes-v102">Main Changes</h2>
         <ul>
@@ -185,7 +272,7 @@
 <!-- V1.0.1 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v101">
-    <label for="collapse-v101">V1.0.1 / 29-06-2020</label>
+    <label for="collapse-v101">V1.0.1 / 29-June-2020</label>
     <div class="content">
         <h2 id="main-changes-v101">Main Changes</h2>
         <ul>
@@ -197,7 +284,7 @@
 <!-- V1.0.0 -->
 <div class="collapse">
     <input type="checkbox" id="collapse-v100">
-    <label for="collapse-v100">V1.0.0 / 04-06-2020</label>
+    <label for="collapse-v100">V1.0.0 / 04-June-2020</label>
     <div class="content">
         <h2 id="main-changes-v100">Main Changes</h2>
         <ul>

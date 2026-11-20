@@ -109,7 +109,7 @@ void LIN_MasterReadSlave(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDOff(LED2);
     APM_DelayInit(APM_DELAY_MS);
@@ -160,7 +160,7 @@ void LIN_Init(void)
 
     USART_EnableInterrupt(USART1, USART_INT_RX);
 
-    NVIC_EnableIRQ(USART1_RX_IRQn);
+    NVIC_EnableIRQRequest(USART1_RX_IRQn, 0x01);
 
     USART_ClearStatusFlag(USART1, USART_FLAG_TXC);
 

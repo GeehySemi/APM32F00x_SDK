@@ -52,7 +52,7 @@ void ADC_Measure(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_MINI_PBInit(BUTTON_KEY1, BUTTON_MODE_GPIO);

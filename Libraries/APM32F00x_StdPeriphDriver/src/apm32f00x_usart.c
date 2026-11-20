@@ -703,8 +703,14 @@ uint8_t USART_ReadStatusFlag(USART_T* usart, uint16_t flag)
  *
  * @param       flag:   Specifies the flag to check
  *                      The parameter can be combination of following values:
- *                      @arg USART_FLAG_RXBNE:  Read buffer data register not empty flag
- *                      @arg USART_FLAG_LBD:    LIN Break Detection Flag
+ *                      @arg USART_FLAG_RXBNE:  Write 0 to RXBNEF
+ *                      @arg USART_FLAG_TXC:    Write 0 to TXCF
+ *                      @arg USART_FLAG_PE:     Read STS, then read DATA
+ *                      @arg USART_FLAG_FE:     Read STS, then read DATA
+ *                      @arg USART_FLAG_NE:     Read STS, then read DATA
+ *                      @arg USART_FLAG_OVREE:  Read STS, then read DATA
+ *                      @arg USART_FLAG_IDLEE:  Read STS, then read DATA
+ *                      @arg USART_FLAG_LBD:    Write 0 to CTRL4.LMBDF
  *
  * @retval      None
  *
@@ -712,14 +718,27 @@ uint8_t USART_ReadStatusFlag(USART_T* usart, uint16_t flag)
  */
 void USART_ClearStatusFlag(USART_T* usart, uint16_t flag)
 {
-    if(flag & 0xff)
+    uint16_t write0 = flag & (USART_FLAG_RXBNE | USART_FLAG_TXC);
+    uint16_t byRead = flag & (USART_FLAG_PE | USART_FLAG_FE | USART_FLAG_NE |
+                              USART_FLAG_OVREE | USART_FLAG_IDLEE);
+
+    if(write0 != 0U)
     {
-        usart->STS &= (uint32_t)~(flag & 0XFF);
+        usart->STS = (uint32_t)(~write0);
     }
 
-    if(flag & 0xff00)
+    if(byRead != 0U)
     {
-        usart->CTRL4 &= (uint32_t)~((flag >> 8) & 0XFF);
+        volatile uint32_t tmp;
+
+        tmp = usart->STS;
+        tmp = usart->DATA;
+        (void)tmp;
+    }
+
+    if((flag & USART_FLAG_LBD) != 0U)
+    {
+        usart->CTRL4_B.LMBDF = BIT_RESET;
     }
 }
 
@@ -795,7 +814,7 @@ void USART_ClearIntFlag(USART_T* usart, USART_INT_FLAG_T flag)
     }
     else if(flag & 0x200)
     {
-        usart->STS &= (uint32_t) ~(flag);
+        usart->STS = (uint32_t) ~(flag);
     }
 }
 

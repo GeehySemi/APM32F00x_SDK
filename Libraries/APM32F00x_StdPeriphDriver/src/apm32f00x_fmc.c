@@ -3,13 +3,13 @@
  *
  * @brief       This file provides all the FMC firmware functions
  *
- * @version     V1.0.3
+ * @version     V1.0.4
  *
- * @date        2025-05-31
+ * @date        2026-10-29
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2025 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -153,7 +153,7 @@ FMC_STATE_T FMC_ReadState(void)
 
     status = FMC->STS;
 
-    if(status == FMC_FLAG_BUSY)
+    if(status & FMC_FLAG_BUSY)
     {
         state = FMC_STATE_BUSY;
     }
@@ -209,6 +209,7 @@ FMC_STATE_T FMC_ErasePage(uint32_t pageAddr)
 {
     FMC_STATE_T state;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_ERASE);
 
     if(state == FMC_STATE_COMPLETE)
@@ -240,6 +241,7 @@ FMC_STATE_T FMC_EraseAllPages(void)
 {
     FMC_STATE_T state;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_ERASE);
 
     if(state == FMC_STATE_COMPLETE)
@@ -271,6 +273,7 @@ FMC_STATE_T FMC_EraseOptionByte(void)
 
     rpKey = FMC->OBCS_B.READPROT ? 0 : FMC_RP_KEY;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_ERASE);
 
     if(state == FMC_STATE_COMPLETE)
@@ -278,6 +281,7 @@ FMC_STATE_T FMC_EraseOptionByte(void)
         FMC->OBKEY = FMC_KEY_1;
         FMC->OBKEY = FMC_KEY_2;
 
+        FMC->CTRL2_B.OBWEN = BIT_SET;
         FMC->CTRL2_B.OBE = BIT_SET;
         FMC->CTRL2_B.STA = BIT_SET;
 
@@ -297,10 +301,12 @@ FMC_STATE_T FMC_EraseOptionByte(void)
             {
                 FMC->CTRL2_B.OBP = BIT_RESET;
             }
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
         else if(state != FMC_STATE_TIMEOUT)
         {
             FMC->CTRL2_B.OBE = BIT_RESET;
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
     }
 
@@ -323,6 +329,7 @@ FMC_STATE_T FMC_ProgramWord(uint32_t addr, uint32_t data)
 {
     FMC_STATE_T state;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_PROGRAM);
 
     if(state == FMC_STATE_COMPLETE)
@@ -362,6 +369,7 @@ FMC_STATE_T FMC_ProgramHalfWord(uint32_t addr, uint16_t data)
 {
     FMC_STATE_T state;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_PROGRAM);
 
     if(state == FMC_STATE_COMPLETE)
@@ -388,7 +396,7 @@ FMC_STATE_T FMC_ProgramHalfWord(uint32_t addr, uint16_t data)
  * @retval      Returns the FMC state.It can be one of value @ref FMC_STATE_T
  *
  * @note         If the value of address is not the default value 0xff,
- *               it must be erased before program.
+ *               it must be erased before program. 
  * @note         It is normal for PEF error to occur when programming READPROT,
  *               please manually clear PEF error flag afterwards.
  */
@@ -396,6 +404,7 @@ FMC_STATE_T FMC_ProgramOptionByte(uint32_t addr, uint16_t data)
 {
     FMC_STATE_T state;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_PROGRAM);
 
     if(state == FMC_STATE_COMPLETE)
@@ -403,6 +412,7 @@ FMC_STATE_T FMC_ProgramOptionByte(uint32_t addr, uint16_t data)
         FMC->OBKEY = FMC_KEY_1;
         FMC->OBKEY = FMC_KEY_2;
 
+        FMC->CTRL2_B.OBWEN = BIT_SET;
         FMC->CTRL2_B.OBP = BIT_SET;
 
         *(__IO uint16_t*)addr = data;
@@ -412,6 +422,7 @@ FMC_STATE_T FMC_ProgramOptionByte(uint32_t addr, uint16_t data)
         if(state != FMC_STATE_TIMEOUT)
         {
             FMC->CTRL2_B.OBP = BIT_RESET;
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
     }
 
@@ -471,6 +482,7 @@ FMC_STATE_T FMC_EnableWriteProtection(uint32_t page)
 
     WRPT = &OB->WRTPROT0;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_PROGRAM);
 
     if(state == FMC_STATE_COMPLETE)
@@ -478,6 +490,7 @@ FMC_STATE_T FMC_EnableWriteProtection(uint32_t page)
         FMC->OBKEY = FMC_KEY_1;
         FMC->OBKEY = FMC_KEY_2;
 
+        FMC->CTRL2_B.OBWEN = BIT_SET;
         FMC->CTRL2_B.OBP = BIT_SET;
 
         for(i = 0; i < 4; i++)
@@ -497,6 +510,7 @@ FMC_STATE_T FMC_EnableWriteProtection(uint32_t page)
         if(state != FMC_STATE_TIMEOUT)
         {
             FMC->CTRL2_B.OBP = BIT_RESET;
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
     }
 
@@ -517,6 +531,7 @@ FMC_STATE_T FMC_ConfigReadOutProtection(FMC_RDP_T rdp)
 {
     FMC_STATE_T state;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_ERASE);
 
     if(state == FMC_STATE_COMPLETE)
@@ -524,6 +539,7 @@ FMC_STATE_T FMC_ConfigReadOutProtection(FMC_RDP_T rdp)
         FMC->OBKEY = FMC_KEY_1;
         FMC->OBKEY = FMC_KEY_2;
 
+        FMC->CTRL2_B.OBWEN = BIT_SET;
         FMC->CTRL2_B.OBP = BIT_SET;
 
         OB->READPROT = rdp;
@@ -533,6 +549,7 @@ FMC_STATE_T FMC_ConfigReadOutProtection(FMC_RDP_T rdp)
         if(state != FMC_STATE_TIMEOUT)
         {
             FMC->CTRL2_B.OBP = BIT_RESET;
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
     }
 
@@ -555,6 +572,7 @@ FMC_STATE_T FMC_ConfigOptionByteUser(FMC_UserConfig_T *userConfig)
     FMC_STATE_T state;
     uint16_t temp;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_PROGRAM);
 
     if(state == FMC_STATE_COMPLETE)
@@ -562,6 +580,7 @@ FMC_STATE_T FMC_ConfigOptionByteUser(FMC_UserConfig_T *userConfig)
         FMC->OBKEY = FMC_KEY_1;
         FMC->OBKEY = FMC_KEY_2;
 
+        FMC->CTRL2_B.OBWEN = BIT_SET;
         FMC->CTRL2_B.OBP = BIT_SET;
 
         temp = (uint32_t)userConfig->iwdtSw | \
@@ -577,6 +596,7 @@ FMC_STATE_T FMC_ConfigOptionByteUser(FMC_UserConfig_T *userConfig)
         if(state != FMC_STATE_TIMEOUT)
         {
             FMC->CTRL2_B.OBP = BIT_RESET;
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
     }
 
@@ -626,6 +646,7 @@ FMC_STATE_T FMC_ConfigOptionByteAFR(FMC_AFRConfig_T *AFRConfig)
 
     temp |= 0x44;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_PROGRAM);
 
     if(state == FMC_STATE_COMPLETE)
@@ -633,6 +654,7 @@ FMC_STATE_T FMC_ConfigOptionByteAFR(FMC_AFRConfig_T *AFRConfig)
         FMC->OBKEY = FMC_KEY_1;
         FMC->OBKEY = FMC_KEY_2;
 
+        FMC->CTRL2_B.OBWEN = BIT_SET;
         FMC->CTRL2_B.OBP = BIT_SET;
 
         OB->AFR = temp;
@@ -641,6 +663,7 @@ FMC_STATE_T FMC_ConfigOptionByteAFR(FMC_AFRConfig_T *AFRConfig)
         if(state != FMC_STATE_TIMEOUT)
         {
             FMC->CTRL2_B.OBP = BIT_RESET;
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
     }
 
@@ -667,6 +690,7 @@ FMC_STATE_T FMC_ConfigOptionByteClk(FMC_OB_EXTCLK_T extClk, FMC_OB_WUPT_CLKSRC_T
     FMC_STATE_T state;
     uint16_t temp;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_PROGRAM);
 
     if(state == FMC_STATE_COMPLETE)
@@ -674,6 +698,7 @@ FMC_STATE_T FMC_ConfigOptionByteClk(FMC_OB_EXTCLK_T extClk, FMC_OB_WUPT_CLKSRC_T
         FMC->OBKEY = FMC_KEY_1;
         FMC->OBKEY = FMC_KEY_2;
 
+        FMC->CTRL2_B.OBWEN = BIT_SET;
         FMC->CTRL2_B.OBP = BIT_SET;
 
         temp = (uint32_t)extClk | \
@@ -687,6 +712,7 @@ FMC_STATE_T FMC_ConfigOptionByteClk(FMC_OB_EXTCLK_T extClk, FMC_OB_WUPT_CLKSRC_T
         if(state != FMC_STATE_TIMEOUT)
         {
             FMC->CTRL2_B.OBP = BIT_RESET;
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
     }
 
@@ -707,6 +733,7 @@ FMC_STATE_T FMC_ConfigOptionByteHXTCNT(FMC_OB_HXTCNT_T counter)
 {
     FMC_STATE_T state;
 
+    FMC->STS = FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC;
     state = FMC_WaitForReady(FMC_DELAY_PROGRAM);
 
     if(state == FMC_STATE_COMPLETE)
@@ -714,6 +741,7 @@ FMC_STATE_T FMC_ConfigOptionByteHXTCNT(FMC_OB_HXTCNT_T counter)
         FMC->OBKEY = FMC_KEY_1;
         FMC->OBKEY = FMC_KEY_2;
 
+        FMC->CTRL2_B.OBWEN = BIT_SET;
         FMC->CTRL2_B.OBP = BIT_SET;
 
         OB->HXTCNT = counter;
@@ -723,6 +751,7 @@ FMC_STATE_T FMC_ConfigOptionByteHXTCNT(FMC_OB_HXTCNT_T counter)
         if(state != FMC_STATE_TIMEOUT)
         {
             FMC->CTRL2_B.OBP = BIT_RESET;
+            FMC->CTRL2_B.OBWEN = BIT_RESET;
         }
     }
 
@@ -842,7 +871,11 @@ uint8_t FMC_ReadStatusFlag(FMC_FLAG_T flag)
 {
     uint8_t status;
 
-    if(flag & 0xff)
+    if(flag == FMC_FLAG_OBERR)
+    {
+        status = FMC->OBCS & 0x01;
+    }
+    else if(flag & 0xff)
     {
         status = FMC->STS & flag;
     }
@@ -865,7 +898,6 @@ uint8_t FMC_ReadStatusFlag(FMC_FLAG_T flag)
  *
  * @param       flag:   Specifies the flash flag to clear
  *              This parameter can be one of the following values:
- *              @arg FMC_FLAG_BUSY:   Busy flag
  *              @arg FMC_FLAG_PE:     Program error flag
  *              @arg FMC_FLAG_WPE:    Write protection error flag
  *              @arg FMC_FLAG_OC:     Operation complete flag
@@ -878,7 +910,7 @@ void FMC_ClearStatusFlag(uint32_t flag)
 {
     if(flag & 0xff)
     {
-        FMC->STS = flag;
+        FMC->STS = flag & (FMC_FLAG_PE | FMC_FLAG_WPE | FMC_FLAG_OC);
     }
 }
 
@@ -893,7 +925,8 @@ void FMC_ClearStatusFlag(uint32_t flag)
  */
 void FMC_EnablePowerDownHaltMode(void)
 {
-    FMC->LPM_B.HALT = BIT_SET;
+    /* FLASH_LPM.HALT: 0 = power-down in Halt, 1 = Flash stays active */
+    FMC->LPM_B.HALT = BIT_RESET;
 }
 
 /*!
@@ -907,7 +940,8 @@ void FMC_EnablePowerDownHaltMode(void)
  */
 void FMC_DisablePowerDownHaltMode(void)
 {
-    FMC->LPM_B.HALT = BIT_RESET;
+    /* FLASH_LPM.HALT: 1 = Flash stays active in Halt */
+    FMC->LPM_B.HALT = BIT_SET;
 }
 
 /*!

@@ -50,7 +50,7 @@ void Delay(uint32_t count);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_MINI_LEDOff(LED3);

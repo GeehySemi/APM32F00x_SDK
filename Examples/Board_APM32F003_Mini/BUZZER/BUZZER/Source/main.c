@@ -55,8 +55,8 @@ void BuzzerOutputConfig(BUZZER_FREQUENCY_T freq);
 int main(void)
 {
     uint8_t count = 0;
-
-    SystemClockConfig();
+	
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_MINI_PBInit(BUTTON_KEY1, BUTTON_MODE_GPIO);

@@ -79,8 +79,8 @@ void vTaskUsartTest(void* pvParameters);
  */
 int main(void)
 {
-    SystemClockConfig();
-    APM_MINI_LEDInit(LED2);
+    ConfigMasterClock();
+	APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
 
     /* USART Initialization */
@@ -204,7 +204,7 @@ void USART_Init(void)
 
     /* Enable USART1 RXBNE interrput */
     USART_EnableInterrupt(APM_MINI_COM1, USART_INT_RX);
-    NVIC_EnableIRQRequest(USART1_RX_IRQn, 5);
+    NVIC_EnableIRQRequest(USART1_RX_IRQn, 1);
     USART_ClearStatusFlag(APM_MINI_COM1, USART_FLAG_RXBNE);
 }
 

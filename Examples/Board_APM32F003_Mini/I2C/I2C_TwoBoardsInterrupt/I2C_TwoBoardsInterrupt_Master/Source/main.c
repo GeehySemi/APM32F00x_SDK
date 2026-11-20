@@ -83,7 +83,7 @@ BOOL BufferCompare(uint8_t *buf1, uint8_t *buf2, uint8_t size);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_PBInit(BUTTON_KEY1, BUTTON_MODE_GPIO);
     APM_DelayInit(APM_DELAY_MS);
     I2C_Init();
@@ -137,7 +137,14 @@ int main(void)
  */
 void I2C_Init(void)
 {
+    GPIO_Config_T gpioConfig;
     I2C_Config_T i2cConfig;
+
+    gpioConfig.pin = GPIO_PIN_4 | GPIO_PIN_5;
+    gpioConfig.mode = GPIO_MODE_OUT_OD;
+    gpioConfig.speed = GPIO_SPEED_2MHz;
+    gpioConfig.intEn = GPIO_EINT_DISABLE;
+    GPIO_Config(GPIOB, &gpioConfig);
 
     /* ACK when current byte being received  */
     i2cConfig.ack = I2C_ACK_CURRENT;
@@ -147,8 +154,8 @@ void I2C_Init(void)
     i2cConfig.addrMode = I2C_ADDR_7_BIT;
     /* duty cycle = 2 */
     i2cConfig.dutyCycle = I2C_DUTYCYCLE_2;
-    /* Input clock frequency is 48MHZ */
-    i2cConfig.inputClkFreqMhz = 48;
+    /* fMASTER is 24MHz */
+    i2cConfig.inputClkFreqMhz = 24;
     /* Enable buffer and event interrupt */
     i2cConfig.interrupt = I2C_INT_BUFFER | I2C_INT_EVENT;
     /* Output clock frequency is 100KHZ */

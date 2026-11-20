@@ -55,7 +55,7 @@
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     USART_Config_T usartConfig;
 
     /* 115200 baud rate */

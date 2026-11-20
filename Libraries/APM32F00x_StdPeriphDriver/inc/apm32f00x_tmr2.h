@@ -3,9 +3,9 @@
  *
  * @brief       This file contains all functions prototype,enumeration and macro for the Timer2 peripheral
  *
- * @version     V1.0.2
+ * @version     V1.0.3
  *
- * @date        2023-03-31
+ * @date        2026-10-28
  *
  * @attention
  *

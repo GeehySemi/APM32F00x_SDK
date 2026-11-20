@@ -48,7 +48,7 @@ void Delay(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     GPIO_Config_T gpioConfig;
 
     APM_MINI_LEDInit(LED2);
@@ -58,10 +58,10 @@ int main(void)
     gpioConfig.mode = GPIO_MODE_IN_PU;
     gpioConfig.speed = GPIO_SPEED_10MHz;
     gpioConfig.pin = GPIO_PIN_3;
-    gpioConfig.intEn = GPIO_EINT_ENABLE;
+    gpioConfig.intEn = GPIO_EINT_ENABLE; 
     GPIO_Config(GPIOA, &gpioConfig);
     /* Set PA3 falling interrupt */
-    EINT_Config(EINT_PORT_A, EINT_TRIGGER_FALLING);
+    EINT_Config(EINT_PORT_A, EINT_TRIGGER_FALLING);  
     /* KEY priority higher than PA3 */
     NVIC_EnableIRQRequest(EINTA_IRQn, 0X02);
     NVIC_EnableIRQRequest(EINTD_IRQn, 0X01);

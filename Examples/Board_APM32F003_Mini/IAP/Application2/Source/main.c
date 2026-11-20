@@ -83,7 +83,7 @@ uint32_t FLASH_interrupt_vector __attribute__((section(".my_data"))) = APP2_INTE
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     FLASH_interrupt_vector = APP2_INTERRUPT_VECTOR;
 
     APM_MINI_LEDInit(LED3);

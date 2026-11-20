@@ -1363,6 +1363,84 @@ void TMR1_DisableOutputCompareFastMode(TMR1_T *tmr, uint8_t channel)
 }
 
 /*!
+ * @brief       Enable Specified Channel output compare clear
+ *
+ * @param       tmr:        Timer peripheral. It can be TMR1 or TMR1A
+ *
+ * @param       channel:    Timer Channel
+ *                          The Parameter can be combination of the following values:
+ *                          @arg TMR1_CHANNEL_1:    Channel 1
+ *                          @arg TMR1_CHANNEL_2:    Channel 2
+ *                          @arg TMR1_CHANNEL_3:    Channel 3
+ *                          @arg TMR1_CHANNEL_4:    Channel 4
+ *
+ * @retval      None
+ *
+ * @note        When OCCEN=1, OCxREF is cleared as soon as ETRF is high.
+ */
+void TMR1_EnableOutputCompareClear(TMR1_T *tmr, uint8_t channel)
+{
+    if(channel & TMR1_CHANNEL_1)
+    {
+        tmr->CH1OC_B.OCCEN = BIT_SET;
+    }
+
+    if(channel & TMR1_CHANNEL_2)
+    {
+        tmr->CH2OC_B.OCCEN = BIT_SET;
+    }
+
+    if(channel & TMR1_CHANNEL_3)
+    {
+        tmr->CH3OC_B.OCCEN = BIT_SET;
+    }
+
+    if(channel & TMR1_CHANNEL_4)
+    {
+        tmr->CH4OC_B.OCCEN = BIT_SET;
+    }
+}
+
+/*!
+ * @brief       Disable Specified Channel output compare clear
+ *
+ * @param       tmr:        Timer peripheral. It can be TMR1 or TMR1A
+ *
+ * @param       channel:    Timer Channel
+ *                          The Parameter can be combination of the following values:
+ *                          @arg TMR1_CHANNEL_1:    Channel 1
+ *                          @arg TMR1_CHANNEL_2:    Channel 2
+ *                          @arg TMR1_CHANNEL_3:    Channel 3
+ *                          @arg TMR1_CHANNEL_4:    Channel 4
+ *
+ * @retval      None
+ *
+ * @note
+ */
+void TMR1_DisableOutputCompareClear(TMR1_T *tmr, uint8_t channel)
+{
+    if(channel & TMR1_CHANNEL_1)
+    {
+        tmr->CH1OC_B.OCCEN = BIT_RESET;
+    }
+
+    if(channel & TMR1_CHANNEL_2)
+    {
+        tmr->CH2OC_B.OCCEN = BIT_RESET;
+    }
+
+    if(channel & TMR1_CHANNEL_3)
+    {
+        tmr->CH3OC_B.OCCEN = BIT_RESET;
+    }
+
+    if(channel & TMR1_CHANNEL_4)
+    {
+        tmr->CH4OC_B.OCCEN = BIT_RESET;
+    }
+}
+
+/*!
  * @brief       Generating Event by software
  *
  * @param       tmr:    Timer peripheral. It can be TMR1 or TMR1A

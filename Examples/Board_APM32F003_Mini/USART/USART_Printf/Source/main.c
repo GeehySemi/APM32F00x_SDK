@@ -66,7 +66,7 @@ void USART_Init(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDOff(LED2);
 

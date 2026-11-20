@@ -9,7 +9,7 @@
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2025 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -56,13 +56,18 @@ void KeyProc(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
-    APM_DelayInit(APM_DELAY_MS);
     APM_MINI_PBInit(BUTTON_KEY1, BUTTON_MODE_GPIO);
-    ConfigLowPowerMode();
+    
+    RCM_EnableLIRC();
+    while(RCM_ReadClockFlag(RCM_CLOCK_FLAG_LIRCRDY) == RESET)
+    {
+    }
     WUPT_Init();
+    ConfigLowPowerMode();
+    APM_DelayInit(APM_DELAY_MS);
     while(1)
     {
         KeyProc();

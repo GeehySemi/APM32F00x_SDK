@@ -3,9 +3,9 @@
  *
  * @brief       This file contains all the functions for the SPI peripheral
  *
- * @version     V1.0.2
+ * @version     V1.0.3
  *
- * @date        2023-03-31
+ * @date        2026-10-29
  *
  * @attention
  *
@@ -57,17 +57,20 @@ void SPI_Reset(void)
 }
 
 /*!
- * @brief       Configure the I2C peripheral according to the specified parameters in the spiConfig
+ * @brief       Configure the SPI peripheral according to the specified parameters in the spiConfig
  *
  * @param       spiConfig:  Pointer to a SPI_Config_T structure that
  *                          contains the configuration information for the SPI peripheral
  *
  * @retval      None
  *
- * @note
+ * @note        SPIEN is cleared before CLKPHA, CLKPOL, BRC, LSBF and MSTMODE
+ *              are written. Call this only while the bus is idle.
  */
 void SPI_Config(SPI_Config_T *spiConfig)
 {
+    SPI->CTRL1_B.SPIEN = DISABLE;
+
     SPI->CTRL1_B.CLKPHA = spiConfig->phase;
     SPI->CTRL1_B.CLKPOL = spiConfig->polarity;
     SPI->CTRL1_B.BRC = spiConfig->baudrateDiv;
@@ -97,7 +100,7 @@ void SPI_ConfigStructInit(SPI_Config_T *spiConfig)
 {
     spiConfig->mode = SPI_MODE_SLAVE;
     spiConfig->phase = SPI_CLKPHA_1EDGE;
-    spiConfig->polarity = SPI_CLKPOL_HIGH;
+    spiConfig->polarity = SPI_CLKPOL_LOW;
     spiConfig->slaveSelect = SPI_SSC_DISABLE;
     spiConfig->interrupt = SPI_INT_NONE;
     spiConfig->firstBit = SPI_FIRST_BIT_MSB;

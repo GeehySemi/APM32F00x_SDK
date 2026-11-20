@@ -112,6 +112,7 @@ void I2C_Config(I2C_Config_T *i2cConfig)
 
         /* Set Maximum Rise Time: 1000ns max in Standard Mode */
         I2C->MRT = (i2cConfig->inputClkFreqMhz + 1);
+        I2C->CLKCTRL2_B.FASTMODE = BIT_RESET;
     }
 
     /* clock Configuration */
@@ -405,7 +406,7 @@ uint8_t I2C_RxData(void)
 /*!
  * @brief       Transmits the 7-bit address (to select the) slave device
  *
- * @param       address:    Specifies the slave address which will be transmitted
+ * @param       address:    7-bit address shifted left by 1, bit 0 is replaced by direction
  *
  * @param       direction:  Specifies whether the I2C device will be a Transmitter or a Receiver
  *
@@ -542,11 +543,11 @@ void I2C_ClearStatusFlag(uint32_t flag)
 uint8_t I2C_ReadIntFlag(I2C_INT_FLAG_T flag)
 {
     uint32_t intEnable;
-    uint32_t status;
+    uint32_t intMask;
+    uint32_t status = 0;
 
-    intEnable = flag >> 16;
-
-    intEnable = I2C->INTCTRL & intEnable;
+    intMask = flag >> 16;
+    intEnable = I2C->INTCTRL & intMask;
 
     if(flag & 0x100)
     {
@@ -557,7 +558,7 @@ uint8_t I2C_ReadIntFlag(I2C_INT_FLAG_T flag)
         status = (uint32_t)I2C->STS2 & flag & 0XFF;
     }
 
-    if(status && intEnable)
+    if((status != 0U) && (intEnable == intMask))
     {
         return SET;
     }

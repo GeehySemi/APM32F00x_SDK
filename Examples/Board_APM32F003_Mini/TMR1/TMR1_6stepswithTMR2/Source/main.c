@@ -53,7 +53,7 @@ void TMR2_Init(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     FMC_OPT();
     APM_DelayInit(APM_DELAY_MS);
 

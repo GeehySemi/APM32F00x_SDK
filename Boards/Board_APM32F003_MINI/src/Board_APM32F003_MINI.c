@@ -163,7 +163,7 @@ void APM_MINI_PBInit(APM_MINI_Button_TypeDef key, APM_MINI_ButtonMode_TypeDef bu
     {
         gpioConfig.intEn = GPIO_EINT_ENABLE;
         EINT_Config(APM_MINI_BUTTON[key].eintPort, EINT_TRIGGER_FALLING);
-        NVIC_EnableIRQRequest(EINTD_IRQn, 0X0f);
+        NVIC_EnableIRQRequest(EINTD_IRQn, 0x03);
     }
     else
     {

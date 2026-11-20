@@ -57,7 +57,7 @@ pFunction Jump_To_Application;
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     FLASH_interrupt_vector = IAP_INTERRUPT_VECTOR;
 
     LED_Init();

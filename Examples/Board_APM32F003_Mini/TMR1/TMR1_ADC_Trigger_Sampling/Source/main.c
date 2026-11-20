@@ -9,7 +9,7 @@
  *
  * @attention
  *
- *  Copyright (C) 2023 Geehy Semiconductor
+ *  Copyright (C) 2023-2025 Geehy Semiconductor
  *
  *  You may not use this file except in compliance with the
  *  GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE PACKAGE LICENSE).
@@ -44,7 +44,8 @@ void TMR_Init(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
+    APM_DelayInit(APM_DELAY_10US);
     APM_MINI_LEDInit(LED2);     // Initialize LED2
     APM_MINI_LEDInit(LED3);     // Initialize LED3
 
@@ -137,7 +138,7 @@ void ADC_Init(void)
     NVIC_EnableIRQRequest(ADC_IRQn, 1); // Enable ADC interrupt request with priority set to 1
 
     ADC_Enable();               // Enable the ADC module
-
+    APM_Delay(1);               // 10 us
     ADC_StartConversion();      // Start ADC conversion
 }
 

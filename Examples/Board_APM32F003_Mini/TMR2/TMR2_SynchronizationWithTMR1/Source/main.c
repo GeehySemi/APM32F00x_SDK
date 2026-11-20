@@ -52,7 +52,7 @@ void TMR2_Init(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_DelayInit(APM_DELAY_MS);

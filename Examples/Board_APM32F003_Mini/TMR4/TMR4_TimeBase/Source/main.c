@@ -59,8 +59,8 @@ void TMR4_Init(void);
  */
 int main(void)
 {
-    SystemClockConfig();
-    /* system clock frequency = 48 / 8 = 6MHZ */
+    ConfigMasterClock();
+    /* Master clock frequency = 48 / 8 = 6MHZ */
     RCM_ConfigHIRCDiv(RCM_HIRC_DIV_8);
 
     APM_MINI_LEDInit(LED2);

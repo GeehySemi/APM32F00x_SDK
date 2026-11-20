@@ -89,7 +89,7 @@ void TMR2_Reset(void)
 /*!
  * @brief       Initializes the Timer2 Time Base Unit according to the specified parameters
  *
- * @param       divider:    clock divider value
+ * @param       divider:    TMR2_PSC[3:0], 0..15. CK_CNT = fCK_PSC / 2^divider
  *
  * @param       count:      specifies the counter
  *
@@ -103,8 +103,8 @@ void TMR2_ConfigTimerBase(uint8_t divider, uint16_t count)
     TMR2->AUTORLD1 = (uint32_t)(count >> 8) & 0xff;
     TMR2->AUTORLD0 = (uint32_t)(count & 0xff);
 
-    /* set divide number */
-    TMR2->PSC = (uint32_t)divider;
+    /* PSC[3:0] only; CK_CNT = fCK_PSC / 2^PSC */
+    TMR2->PSC = (uint32_t)(divider & 0x0f);
 
     TMR2->SCEG_B.UEG = BIT_SET;
 }

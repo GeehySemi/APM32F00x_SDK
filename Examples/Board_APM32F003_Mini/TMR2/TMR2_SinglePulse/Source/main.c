@@ -52,7 +52,7 @@ BOOL KeyPressed(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_DelayInit(APM_DELAY_MS);
@@ -88,8 +88,8 @@ void TMR2_Init(void)
 
     GPIO_Config(GPIOA, &gpio_struct);
 
-    /* Set counter = 0XFF, divider = 4 */
-    TMR2_ConfigTimerBase(47, 500);
+    /* Set counter = 0XFF, divider = 15 */
+    TMR2_ConfigTimerBase(15, 500);
 
     /* CH3 output one pulse */
     ocConfigStruct.channel = TMR2_CHANNEL_3;

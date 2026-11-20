@@ -71,8 +71,8 @@ int main(void)
 {
     uint8_t i = 0;
     BOOL state = TRUE;
-
-    SystemClockConfig();
+	
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
     APM_DelayInit(APM_DELAY_MS);

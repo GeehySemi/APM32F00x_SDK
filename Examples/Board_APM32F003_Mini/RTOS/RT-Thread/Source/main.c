@@ -67,7 +67,7 @@ static void led1_thread_entry(void* parameter)
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
 

@@ -50,6 +50,7 @@ void ADC_Init(void);
  */
 int main(void)
 {
+    APM_DelayInit(APM_DELAY_10US);
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDInit(LED3);
 
@@ -130,6 +131,7 @@ void ADC_Init(void)
 
     NVIC_EnableIRQRequest(ADC_IRQn, 0X01);
     ADC_Enable();
+    APM_Delay(1);               /* 10 us */
     ADC_StartConversion();
 }
 

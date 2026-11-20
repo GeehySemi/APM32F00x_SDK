@@ -62,7 +62,7 @@ void TMR1_Init(void);
  */
 int main(void)
 {
-    SystemClockConfig();
+    ConfigMasterClock();
     APM_MINI_LEDInit(LED2);
     APM_MINI_LEDOff(LED2);
 
@@ -70,7 +70,7 @@ int main(void)
 
     TMR1_Init();
 
-    /* TMR1 clock = system clock  */
+    /* TMR1 clock = Master clock  */
     clockFreqTMR1 = RCM_GetMasterClockFreq();
 
     while(1)
@@ -119,8 +119,8 @@ void TMR1_Init(void)
     TMR1_ConfigInputCapture(TMR1, &icConfig);
 
     TMR1_EnableInterrupt(TMR1, TMR1_INT_UPDATE | TMR1_INT_CH3CC);
-    NVIC_EnableIRQRequest(TMR1_UT_IRQn, 0x0f);
-    NVIC_EnableIRQRequest(TMR1_CC_IRQn, 0x0f);
+    NVIC_EnableIRQRequest(TMR1_UT_IRQn, 0x03);
+    NVIC_EnableIRQRequest(TMR1_CC_IRQn, 0x03);
 
     /* Enable TMR1  */
     TMR1_Enable(TMR1);
